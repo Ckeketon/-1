@@ -1,196 +1,198 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>CuMedia — дивись разом разом</title>
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+  <title>CuMedia — дивись разом</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #0b0e14;
+      --panel: #12161f;
+      --panel-line: #232a38;
+      --gold: #e8a33d;
+      --gold-dim: #a9782f;
+      --curtain: #b23c2c;
+      --paper: #f2efe9;
+      --muted: #8b93a6;
+      --radius-card: 4px;
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(232, 163, 61, 0.08), transparent 55%);
       min-height: 100vh;
-      color: white;
-    }
-
-    /* Анімований фон */
-    .bg-animation {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .bg-animation span {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
-      animation: float 6s infinite linear;
-    }
-
-    @keyframes float {
-      0% {
-        transform: translateY(100vh) scale(0);
-        opacity: 0;
-      }
-      100% {
-        transform: translateY(-100vh) scale(1);
-        opacity: 1;
-      }
+      color: var(--paper);
     }
 
     .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
+      max-width: 880px;
       margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    /* ---------- Marquee header ---------- */
+    .marquee {
+      position: relative;
+      background: linear-gradient(180deg, #1a1408 0%, #120e07 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-card);
+      padding: 30px 20px 24px;
+      text-align: center;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .marquee::before,
+    .marquee::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      height: 10px;
+      background-image: radial-gradient(circle, var(--gold) 2px, transparent 2.4px);
+      background-size: 22px 10px;
+      background-position: center;
+      opacity: 0.55;
+    }
+    .marquee::before { top: 8px; }
+    .marquee::after { bottom: 8px; }
+
+    .marquee h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 2.6rem;
+      letter-spacing: 0.5px;
+      color: var(--paper);
+    }
+
+    .marquee p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-style: italic;
+      font-family: 'Fraunces', serif;
+    }
+
+    /* ---------- Layout ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- Setup panel ---------- */
+    .setup {
+      background: var(--panel);
+      border: 1px solid var(--panel-line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .setup-step {
       padding: 20px;
     }
 
-    /* Header */
-    .header {
-      text-align: center;
-      padding: 30px 20px;
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      margin-bottom: 30px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .setup-step + .setup-step {
+      border-top: 1px solid var(--panel-line);
     }
 
-    .header h1 {
-      font-size: 3rem;
-      background: linear-gradient(135deg, #fff, #e50914);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
       margin-bottom: 10px;
     }
 
-    .header p {
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 1rem;
-    }
-
-    /* Cards */
-    .card {
-      background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 25px;
-      margin-bottom: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 15px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .card-title i {
-      color: #e50914;
-      font-size: 1.3rem;
-    }
-
-    /* Inputs */
-    .input-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .setup-step label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--paper);
+      margin-bottom: 10px;
     }
 
     input {
-      flex: 1;
-      padding: 12px 18px;
-      font-size: 1rem;
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-      transition: all 0.3s;
-      font-family: 'Inter', sans-serif;
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      background: #0d1119;
+      color: var(--paper);
+      font-family: 'IBM Plex Mono', monospace;
+      transition: border-color 0.2s;
     }
 
     input:focus {
       outline: none;
-      border-color: #e50914;
-      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--gold-dim);
     }
 
     input::placeholder {
-      color: rgba(255, 255, 255, 0.5);
+      color: #4d5567;
+      font-family: 'Inter', sans-serif;
     }
 
-    /* Buttons */
     .btn {
-      padding: 12px 24px;
-      font-size: 1rem;
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 16px;
+      font-size: 0.9rem;
       font-weight: 600;
       border: none;
-      border-radius: 12px;
+      border-radius: 3px;
       cursor: pointer;
-      transition: all 0.3s;
       font-family: 'Inter', sans-serif;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      transition: filter 0.15s, transform 0.15s;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #e50914, #ff4757);
-      color: white;
+    .btn:active { transform: translateY(1px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1a1408;
+    }
+    .btn-gold:hover { filter: brightness(1.08); }
+
+    .room-badge {
+      margin-top: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(229, 9, 20, 0.4);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: translateY(-2px);
-    }
-
-    /* Video Container */
-    .video-wrapper {
-      position: relative;
+    /* ---------- Screening (video) ---------- */
+    .screening {
       background: #000;
-      border-radius: 20px;
+      border-radius: var(--radius-card);
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    .sprockets {
+      height: 12px;
+      background-image: radial-gradient(circle, #05070b 3px, transparent 3.4px);
+      background-size: 20px 12px;
+      background-position: 6px center;
+      background-color: var(--gold-dim);
     }
 
     video {
@@ -199,155 +201,264 @@
       background: black;
     }
 
-    /* Status */
-    .status {
-      margin-top: 15px;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+    /* ---------- Status line ---------- */
+    .status-line {
+      margin-top: 14px;
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0 4px;
     }
 
-    .status i {
-      font-size: 1.1rem;
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+      transform: translateY(1px);
     }
 
-    .status.success {
-      background: rgba(76, 175, 80, 0.2);
-      border: 1px solid #4caf50;
-      color: #4caf50;
-    }
+    .status-line.success .status-dot { background: #6fbf73; }
+    .status-line.error .status-dot { background: var(--curtain); }
+    .status-line.warning .status-dot { background: var(--gold); }
+    .status-line.success span { color: var(--paper); }
+    .status-line.error span { color: #e08579; }
+    .status-line.warning span { color: var(--gold); }
 
-    .status.error {
-      background: rgba(244, 67, 54, 0.2);
-      border: 1px solid #f44336;
-      color: #f44336;
-    }
-
-    .status.warning {
-      background: rgba(255, 152, 0, 0.2);
-      border: 1px solid #ff9800;
-      color: #ff9800;
-    }
-
-    .status.info {
-      background: rgba(33, 150, 243, 0.2);
-      border: 1px solid #2196f3;
-      color: #2196f3;
-    }
-
-    /* Info Box */
-    .info-box {
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 12px;
-      padding: 15px;
-      margin-top: 20px;
-      text-align: center;
+    /* ---------- Footer instructions ---------- */
+    .program {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--panel-line);
       font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.6);
+      color: var(--muted);
+      line-height: 1.9;
     }
 
-    .info-box i {
-      margin: 0 5px;
+    .program strong {
+      color: var(--paper);
+      font-weight: 600;
     }
 
-    /* Room badge */
-    .room-badge {
-      display: inline-block;
-      background: rgba(229, 9, 20, 0.2);
-      padding: 5px 12px;
-      border-radius: 20px;
+    .program code {
+      background: var(--panel);
+      border: 1px solid var(--panel-line);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.8rem;
-      color: #e50914;
-      margin-top: 10px;
+      color: var(--gold);
+      word-break: break-all;
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-      .header h1 { font-size: 2rem; }
-      .input-group { flex-direction: column; }
-      .btn { justify-content: center; }
-      .card { padding: 15px; }
+    /* ---------- Ratings ---------- */
+    .ratings {
+      margin-top: 32px;
+      background: var(--panel);
+      border: 1px solid var(--panel-line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .ratings-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--panel-line);
+    }
+
+    .ratings-head h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--paper);
+    }
+
+    .add-movie {
+      display: flex;
+      gap: 8px;
+    }
+
+    .add-movie input {
+      width: 220px;
+    }
+
+    .add-movie .btn {
+      width: auto;
+      margin-top: 0;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.ratings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .ratings-table th,
+    .ratings-table td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--panel-line);
+      white-space: nowrap;
+    }
+
+    .ratings-table th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.78rem;
+    }
+
+    .ratings-table th:first-child,
+    .ratings-table td.movie-title {
+      text-align: left;
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    .ratings-table tbody tr:hover {
+      background: rgba(232, 163, 61, 0.05);
+    }
+
+    .score-input {
+      width: 48px;
+      text-align: center;
+      padding: 5px 4px;
+      font-size: 0.85rem;
+      background: #0d1119;
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      color: var(--paper);
+    }
+
+    .score-input:focus {
+      outline: none;
+      border-color: var(--gold-dim);
+    }
+
+    .avg-cell {
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--gold);
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px 6px;
+      border-radius: 3px;
+    }
+
+    .del-btn:hover {
+      color: var(--curtain);
+      background: rgba(178, 60, 44, 0.1);
+    }
+
+    .ratings-empty {
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .add-movie input { width: 150px; }
     }
   </style>
 </head>
 <body>
 
-<div class="bg-animation" id="bgAnimation"></div>
-
 <div class="container">
-  <div class="header">
-    <h1><i class="fas fa-film"></i> CuMedia</h1>
-    <p>Дивись фільми та серіали разом з друзями і кумом</p>
+
+  <div class="marquee">
+    <h1>CuMedia</h1>
+    <p>дивись фільми та серіали разом з друзями і кумом</p>
   </div>
 
-  <div class="card">
-    <div class="card-title">
-      <i class="fas fa-door-open"></i>
-      <span>Кімната</span>
+  <div class="grid">
+    <div class="setup">
+      <div class="setup-step">
+        <span class="step-number">1</span>
+        <label for="room">Назва кімнати</label>
+        <input type="text" id="room" placeholder="anime-night">
+        <button class="btn btn-gold" onclick="joinRoom()">Приєднатись</button>
+        <div id="roomDisplay" class="room-badge" style="display: none;"></div>
+      </div>
+      <div class="setup-step">
+        <span class="step-number">2</span>
+        <label for="videoUrl">Посилання на .mp4</label>
+        <input type="text" id="videoUrl" placeholder="https://...">
+        <button class="btn btn-gold" onclick="setVideo()">Запустити</button>
+      </div>
     </div>
-    <div class="input-group">
-      <input type="text" id="room" placeholder="Назва кімнати (наприклад: anime-night)">
-      <button class="btn btn-primary" onclick="joinRoom()">
-        <i class="fas fa-sign-in-alt"></i> Join
-      </button>
-    </div>
-    <div id="roomDisplay" class="room-badge" style="display: none;"></div>
-  </div>
 
-  <div class="card">
-    <div class="card-title">
-      <i class="fas fa-link"></i>
-      <span>Відео</span>
-    </div>
-    <div class="input-group">
-      <input type="text" id="videoUrl" placeholder="Посилання на .mp4 відео">
-      <button class="btn btn-primary" onclick="setVideo()">
-        <i class="fas fa-play"></i> Load
-      </button>
+    <div>
+      <div class="screening">
+        <div class="sprockets"></div>
+        <video id="video" controls></video>
+        <div class="sprockets"></div>
+      </div>
+      <div id="status" class="status-line info">
+        <span class="status-dot"></span>
+        <span>Готовий до роботи</span>
+      </div>
     </div>
   </div>
 
-  <div class="video-wrapper">
-    <video id="video" controls></video>
+  <div class="ratings">
+    <div class="ratings-head">
+      <h2>Оцінки</h2>
+      <div class="add-movie">
+        <input type="text" id="newMovieTitle" placeholder="Назва фільму">
+        <button class="btn btn-gold" onclick="addMovie()">Додати</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="ratings-table">
+        <thead>
+          <tr>
+            <th>Фільм</th>
+            <th>КУМ</th>
+            <th>Влад</th>
+            <th>Братік</th>
+            <th>Юля</th>
+            <th>Еллеонора</th>
+            <th>Сана</th>
+            <th>Середнє</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="ratingsBody"></tbody>
+      </table>
+      <div id="ratingsEmpty" class="ratings-empty" style="display:none;">Ще немає фільмів — додайте перший</div>
+    </div>
   </div>
 
-  <div id="status" class="status info">
-    <i class="fas fa-info-circle"></i>
-    <span>Готовий до роботи</span>
+  <div class="program">
+    <strong>1.</strong> Введіть назву кімнати й натисніть «Приєднатись» &nbsp;·&nbsp;
+    <strong>2.</strong> Вставте посилання на відео й натисніть «Запустити» &nbsp;·&nbsp;
+    <strong>3.</strong> Скиньте другу ту саму назву кімнати<br>
+    Тестове відео: <code>https://www.w3schools.com/html/mov_bbb.mp4</code>
   </div>
 
-  <div class="info-box">
-    <i class="fas fa-users"></i> 1️⃣ Введіть назву кімнати → Join &nbsp;&nbsp;|&nbsp;&nbsp;
-    <i class="fas fa-video"></i> 2️⃣ Вставте .mp4 посилання → Load &nbsp;&nbsp;|&nbsp;&nbsp;
-    <i class="fas fa-share-alt"></i> 3️⃣ Дайте другу URL та назву кімнати
-    <br><br>
-    <i class="fas fa-flask"></i> Тестове відео: 
-    <code style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 6px;">https://www.w3schools.com/html/mov_bbb.mp4</code>
-  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
 <script>
-// Анімація фону
-function createStars() {
-  const bg = document.getElementById('bgAnimation');
-  for (let i = 0; i < 100; i++) {
-    const star = document.createElement('span');
-    star.style.left = Math.random() * 100 + '%';
-    star.style.animationDelay = Math.random() * 6 + 's';
-    star.style.animationDuration = 3 + Math.random() * 4 + 's';
-    star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
-    bg.appendChild(star);
-  }
-}
-createStars();
-
-// Firebase Config
 const firebaseConfig = {
   apiKey: "AIzaSyDEqsA1VXrjLyTixw-urcIyhco_x56kVtw",
   authDomain: "watch2-7672f.firebaseapp.com",
@@ -368,14 +479,8 @@ const statusDiv = document.getElementById("status");
 const roomDisplay = document.getElementById("roomDisplay");
 
 function updateStatus(message, type = "info") {
-  const icon = {
-    success: 'fa-check-circle',
-    error: 'fa-exclamation-circle',
-    warning: 'fa-exclamation-triangle',
-    info: 'fa-info-circle'
-  };
-  statusDiv.innerHTML = `<i class="fas ${icon[type]}"></i><span>${message}</span>`;
-  statusDiv.className = `status ${type}`;
+  statusDiv.innerHTML = `<span class="status-dot"></span><span>${message}</span>`;
+  statusDiv.className = `status-line ${type}`;
   console.log(`[${type}] ${message}`);
 }
 
@@ -385,61 +490,61 @@ window.joinRoom = function() {
     updateStatus("Введіть назву кімнати!", "error");
     return;
   }
-  
+
   if (roomRef) roomRef.off();
-  
+
   roomRef = db.ref("rooms/" + room);
-  
+
   roomRef.on("value", (snapshot) => {
     const data = snapshot.val();
     console.log("Отримано:", data);
-    
+
     if (!data) {
       updateStatus(`Кімната "${room}" порожня. Завантажте відео.`, "warning");
       return;
     }
-    
+
     updateStatus(`В кімнаті: ${room}`, "success");
-    roomDisplay.style.display = "inline-block";
-    roomDisplay.innerHTML = `<i class="fas fa-hashtag"></i> ${room}`;
+    roomDisplay.style.display = "block";
+    roomDisplay.innerHTML = `# ${room}`;
     isUpdating = true;
-    
+
     if (data.video && video.src !== data.video) {
       video.src = data.video;
       video.load();
       updateStatus("Відео завантажено", "success");
     }
-    
+
     if (data.time !== undefined && Math.abs(video.currentTime - data.time) > 1) {
       video.currentTime = data.time;
     }
-    
+
     if (data.playing) {
       video.play().catch(() => updateStatus("Натисніть Play на відео", "warning"));
     } else {
       video.pause();
     }
-    
+
     isUpdating = false;
   });
-  
+
   updateStatus(`Приєднано до "${room}"`, "success");
 };
 
 window.setVideo = function() {
   if (!roomRef) {
-    updateStatus("Спочатку натисніть Join!", "error");
+    updateStatus("Спочатку натисніть «Приєднатись»!", "error");
     return;
   }
-  
+
   const url = document.getElementById("videoUrl").value.trim();
   if (!url) {
     updateStatus("Вставте посилання на відео!", "error");
     return;
   }
-  
+
   updateStatus("Відправка...", "info");
-  
+
   roomRef.set({
     video: url,
     time: 0,
@@ -470,6 +575,80 @@ video.addEventListener("seeked", () => {
 });
 
 updateStatus("Готово! Введіть кімнату", "success");
+
+/* ---------- Ratings table ---------- */
+const RATERS = ["КУМ", "Влад", "Братік", "Юля", "Еллеонора", "Сана"];
+const ratingsRef = db.ref("ratings");
+const ratingsBody = document.getElementById("ratingsBody");
+const ratingsEmpty = document.getElementById("ratingsEmpty");
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function renderRatings(data) {
+  ratingsBody.innerHTML = "";
+
+  if (!data) {
+    ratingsEmpty.style.display = "block";
+    return;
+  }
+  ratingsEmpty.style.display = "none";
+
+  Object.entries(data).forEach(([id, movie]) => {
+    let sum = 0, count = 0;
+    let scoreCells = "";
+
+    RATERS.forEach((name) => {
+      const raw = movie.scores ? movie.scores[name] : undefined;
+      const hasValue = raw !== undefined && raw !== null;
+      if (hasValue) { sum += Number(raw); count++; }
+      scoreCells += `<td><input type="number" class="score-input" min="0" max="10" step="0.5"
+        value="${hasValue ? raw : ""}"
+        onchange="setScore('${id}', '${name}', this.value)"></td>`;
+    });
+
+    const avg = count ? (sum / count).toFixed(1) : "—";
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="movie-title">${escapeHtml(movie.title || "")}</td>
+      ${scoreCells}
+      <td class="avg-cell">${avg}</td>
+      <td><button class="del-btn" onclick="deleteMovie('${id}')" title="Видалити фільм">✕</button></td>
+    `;
+    ratingsBody.appendChild(tr);
+  });
+}
+
+ratingsRef.on("value", (snapshot) => renderRatings(snapshot.val()));
+
+window.addMovie = function () {
+  const input = document.getElementById("newMovieTitle");
+  const title = input.value.trim();
+  if (!title) return;
+  ratingsRef.push({ title, scores: {} });
+  input.value = "";
+};
+
+document.getElementById("newMovieTitle").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") addMovie();
+});
+
+window.setScore = function (movieId, name, value) {
+  const ref = db.ref(`ratings/${movieId}/scores/${name}`);
+  if (value === "") {
+    ref.remove();
+  } else {
+    ref.set(Number(value));
+  }
+};
+
+window.deleteMovie = function (movieId) {
+  db.ref(`ratings/${movieId}`).remove();
+};
 </script>
 
 </body>
